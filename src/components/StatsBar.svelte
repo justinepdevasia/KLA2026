@@ -1,6 +1,6 @@
 <script>
   import { onMount } from 'svelte';
-  import { _ } from '../lib/i18n.js';
+  import { _, locale } from '../lib/i18n.js';
   import { disclaimerDismissed } from '../stores/uiStore.js';
 
   const statsData = [
@@ -61,7 +61,7 @@
   {#each statsData as stat, index}
     <div class="stat-cell">
       <div class="stat-value">
-        {typeof stat.value === 'number' ? displayedValues[index].toLocaleString() : stat.value}
+        {typeof stat.value === 'number' ? displayedValues[index].toLocaleString($locale === 'ml' ? 'en-IN' : undefined) : stat.value}
       </div>
       <div class="stat-label">{$_(`statsBar.${stat.key}`)}</div>
     </div>

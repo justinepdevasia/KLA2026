@@ -16,7 +16,7 @@
     LegendComponent,
     SVGRenderer
   ]);
-  import { _ } from '../../lib/i18n.js';
+  import { _, locale } from '../../lib/i18n.js';
   import { getAllianceData } from '../../lib/chartUtils.js';
 
   let { niyamasabhaData = [], loksabhaData = [], onUnmerge = null } = $props();
@@ -74,6 +74,8 @@
     }
   });
 
+  function fmtNum(n) { return n?.toLocaleString($locale === 'ml' ? 'en-IN' : undefined) || '0'; }
+
   onMount(() => {
     return () => { if (chart) chart.dispose(); };
   });
@@ -125,7 +127,7 @@
           let html = `<strong>${yearData.year} (${typeLabel})</strong><br/>`;
           params.forEach(p => {
             const dataItem = p.data;
-            html += `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${p.color};margin-right:4px"></span>${p.seriesName}: ${p.value}% (${dataItem.votes.toLocaleString()} votes)<br/>`;
+            html += `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${p.color};margin-right:4px"></span>${p.seriesName}: ${p.value}% (${fmtNum(dataItem.votes)} votes)<br/>`;
             if (dataItem.candidate && dataItem.party) {
               html += `<span style="margin-left:16px;font-size:10px;color:#666">${dataItem.candidate} (${dataItem.party})</span><br/>`;
             }

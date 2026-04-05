@@ -16,7 +16,7 @@ echarts.use([
   LegendComponent,
   SVGRenderer
 ]);
-  import { _ } from '../../lib/i18n.js';
+  import { _, locale } from '../../lib/i18n.js';
   import { getAllianceData } from '../../lib/chartUtils.js';
 
   let { constituencyQid = null, data = [], loading = false, error = false, forceView = null, onMergeClick = null } = $props();
@@ -51,6 +51,8 @@ echarts.use([
     return () => { if (chart) chart.dispose(); };
   });
 
+  function fmtNum(n) { return n?.toLocaleString($locale === 'ml' ? 'en-IN' : undefined) || '0'; }
+
   function setView(v) { if (!forceView) internalView = v; }
 
   function goBack() { if (!forceView) internalView = 'simple'; }
@@ -60,7 +62,7 @@ echarts.use([
     if (!winner) return '';
     const party = winner.party || '';
     const alliance = winner.alliance || '';
-    const margin = yearData.margin?.toLocaleString() || '0';
+    const margin = fmtNum(yearData.margin);
     return $_('charts.leadBy', { values: { party, alliance, margin } });
   }
 
@@ -103,7 +105,7 @@ echarts.use([
           params.forEach(p => {
             const item = p.data;
             const votes = item.votes;
-            html += `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${p.color};margin-right:4px"></span>${p.seriesName}: ${p.value}% (${votes.toLocaleString()} votes)<br/>`;
+            html += `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${p.color};margin-right:4px"></span>${p.seriesName}: ${p.value}% (${fmtNum(votes)} votes)<br/>`;
             if (item.candidate && item.party) {
               html += `<span style="margin-left:16px;font-size:10px;color:#666">${item.candidate} (${item.party})</span><br/>`;
             }
@@ -124,7 +126,7 @@ echarts.use([
   }
 
   function formatMargin(votes) {
-    return votes.toLocaleString();
+    return fmtNum(votes);
   }
 </script>
 
@@ -216,14 +218,14 @@ echarts.use([
                   {/if}
                 </td>
                 <td class="votes-cell">
-                  <div>{winner.votes.toLocaleString()}</div>
+                  <div>{fmtNum(winner.votes)}</div>
                   <div class="margin-line">+{formatMargin(yearData.margin)}</div>
                   {#if runnerUp}
-                    <div>{runnerUp.votes.toLocaleString()}</div>
+                    <div>{fmtNum(runnerUp.votes)}</div>
                     <div><br/></div>
                   {/if}
                   {#if runnerUp2}
-                    <div>{runnerUp2.votes.toLocaleString()}</div>
+                    <div>{fmtNum(runnerUp2.votes)}</div>
                   {/if}
                 </td>
               </tr>
